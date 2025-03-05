@@ -34,19 +34,34 @@ class HomeViewModelTests: XCTestCase {
         mockCountriesManager.mockCountries = expectedCountries
         mockCountriesManager.mockError = nil
 
+        let expectation = XCTestExpectation(description: "Fetch countries success")
+        
         viewModel.fetchCountries()
 
-        XCTAssertEqual(viewModel.countries, expectedCountries)
-        XCTAssertFalse(viewModel.showAlert)
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+            XCTAssertEqual(self.viewModel.countries, expectedCountries)
+            XCTAssertFalse(self.viewModel.showAlert)
+            expectation.fulfill()
+        }
+
+        wait(for: [expectation], timeout: 1.0)
     }
     
     func testFetchCountriesFailure() {
         mockCountriesManager.mockCountries = nil
         mockCountriesManager.mockError = "Error fetching countries"
         
+        let expectation = XCTestExpectation(description: "Fetch countries failure")
+        
         viewModel.fetchCountries()
         
-        XCTAssertTrue(viewModel.showAlert)
-        XCTAssertTrue(viewModel.countries.isEmpty)
+        DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+            XCTAssertTrue(self.viewModel.showAlert)
+            XCTAssertTrue(self.viewModel.countries.isEmpty)
+            expectation.fulfill()
+        }
+
+        wait(for: [expectation], timeout: 1.0)
     }
+
 }
