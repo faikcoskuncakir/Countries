@@ -26,11 +26,10 @@ struct HomeView: View {
                     }
                 }
                 .padding(.top)
-                .alert("Service_Error_Title", isPresented: ($homeViewModel.showAlert)) {
+                .alert(LocalizedStringKey(homeViewModel.alert.titleKey), isPresented: ($homeViewModel.showAlert)) {
                     Button("OK", role: .cancel) { }
-                    // permissionHelper.getDeviceAccessNeededAlert()
                 } message: {
-                    Text("Service_Error_Body")
+                    Text(LocalizedStringKey(homeViewModel.alert.messageKey))
                 }
             }
             .navigationBarTitle("Countries_Home_Page", displayMode: .inline)

@@ -15,4 +15,6 @@
 "For_More_Information"="Daha Fazla Ayrıntı";
 "Service_Error_Title"="Servis Hatası";
 "Service_Error_Body"="Servise Erişilemiyor";
+"Missing_API_Key_Title"="Kurulum Gerekli";
+"Missing_API_Key_Body"="RapidAPI anahtarı tanımlı değil. README dosyasındaki GETTING STARTED bölümüne bakın.";
 "OK"="Tamam";

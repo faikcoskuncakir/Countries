@@ -27,6 +27,7 @@
 		AF46B86D2D6B6C8C00798D7E /* CountriesManagerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF46B86C2D6B6C8C00798D7E /* CountriesManagerTests.swift */; };
 		AF46B86F2D6B6E7800798D7E /* MockCountriesManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF46B86E2D6B6E7800798D7E /* MockCountriesManager.swift */; };
 		AF46B8712D6B6EE000798D7E /* HomeViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF46B8702D6B6EE000798D7E /* HomeViewModelTests.swift */; };
+		AF10C0DE2D00000000000010 /* DetailViewModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF10C0DE2D00000000000011 /* DetailViewModelTests.swift */; };
 		AF8943DD2D6B8646005D0E80 /* CountriesModel+MockResponse.json in Resources */ = {isa = PBXBuildFile; fileRef = AF8943DC2D6B8646005D0E80 /* CountriesModel+MockResponse.json */; };
 		AF8943E12D6B87B5005D0E80 /* XCTestCase+Extensions.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF8943E02D6B87B5005D0E80 /* XCTestCase+Extensions.swift */; };
 		AF8943E32D6BA6A1005D0E80 /* MockCountryDetailManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF8943E22D6BA6A1005D0E80 /* MockCountryDetailManager.swift */; };
@@ -54,6 +55,7 @@
 		AFFEC86B2D6A26EC004824FD /* ProfileView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AFFEC86A2D6A26EC004824FD /* ProfileView.swift */; };
 		AFFEC86D2D6A272C004824FD /* ProfileInfoRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AFFEC86C2D6A272C004824FD /* ProfileInfoRowView.swift */; };
 		AFFEC86F2D6A276B004824FD /* LocationManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = AFFEC86E2D6A276B004824FD /* LocationManager.swift */; };
+		AF10C0DE2D00000000000020 /* ServiceAlert.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF10C0DE2D00000000000021 /* ServiceAlert.swift */; };
 		AFFEC8712D6A3E90004824FD /* ProfileViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AFFEC8702D6A3E90004824FD /* ProfileViewModel.swift */; };
 		AFFEC8792D6B0730004824FD /* FavoriteListStorageTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AFFEC8782D6B0730004824FD /* FavoriteListStorageTests.swift */; };
 		AFFEC8812D6B5AE9004824FD /* MockNetworkService.swift in Sources */ = {isa = PBXBuildFile; fileRef = AFFEC8802D6B5AE9004824FD /* MockNetworkService.swift */; };
@@ -72,6 +74,8 @@
 
 /* Begin PBXFileReference section */
 		20AECB3E291903A0005E8FBB /* String+Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "String+Extension.swift"; sourceTree = "<group>"; };
+		AF10C0DE2D00000000000002 /* Countries.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Countries.xcconfig; sourceTree = "<group>"; };
+		AF10C0DE2D00000000000003 /* Secrets.example.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; path = Secrets.example.xcconfig; sourceTree = "<group>"; };
 		20F420782914CA7000FFFA0A /* Countries.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Countries.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		20F4207B2914CA7000FFFA0A /* CountriesApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CountriesApp.swift; sourceTree = "<group>"; };
 		20F4207D2914CA7000FFFA0A /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
@@ -95,6 +99,7 @@
 		AF46B86C2D6B6C8C00798D7E /* CountriesManagerTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CountriesManagerTests.swift; sourceTree = "<group>"; };
 		AF46B86E2D6B6E7800798D7E /* MockCountriesManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockCountriesManager.swift; sourceTree = "<group>"; };
 		AF46B8702D6B6EE000798D7E /* HomeViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeViewModelTests.swift; sourceTree = "<group>"; };
+		AF10C0DE2D00000000000011 /* DetailViewModelTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DetailViewModelTests.swift; sourceTree = "<group>"; };
 		AF8943DC2D6B8646005D0E80 /* CountriesModel+MockResponse.json */ = {isa = PBXFileReference; lastKnownFileType = text.json; path = "CountriesModel+MockResponse.json"; sourceTree = "<group>"; };
 		AF8943E02D6B87B5005D0E80 /* XCTestCase+Extensions.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "XCTestCase+Extensions.swift"; sourceTree = "<group>"; };
 		AF8943E22D6BA6A1005D0E80 /* MockCountryDetailManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MockCountryDetailManager.swift; sourceTree = "<group>"; };
@@ -122,6 +127,7 @@
 		AFFEC86A2D6A26EC004824FD /* ProfileView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileView.swift; sourceTree = "<group>"; };
 		AFFEC86C2D6A272C004824FD /* ProfileInfoRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileInfoRowView.swift; sourceTree = "<group>"; };
 		AFFEC86E2D6A276B004824FD /* LocationManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationManager.swift; sourceTree = "<group>"; };
+		AF10C0DE2D00000000000021 /* ServiceAlert.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ServiceAlert.swift; sourceTree = "<group>"; };
 		AFFEC8702D6A3E90004824FD /* ProfileViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ProfileViewModel.swift; sourceTree = "<group>"; };
 		AFFEC8762D6B0730004824FD /* CountriesTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = CountriesTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		AFFEC8782D6B0730004824FD /* FavoriteListStorageTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = FavoriteListStorageTests.swift; sourceTree = "<group>"; };
@@ -151,10 +157,20 @@
 			isa = PBXGroup;
 			children = (
 				20FEED40291922440071AC14 /* README.md */,
+				AF10C0DE2D00000000000001 /* Config */,
 				20F4207A2914CA7000FFFA0A /* Countries */,
 				AFFEC8772D6B0730004824FD /* CountriesTests */,
 				20F420792914CA7000FFFA0A /* Products */,
 			);
+			sourceTree = "<group>";
+		};
+		AF10C0DE2D00000000000001 /* Config */ = {
+			isa = PBXGroup;
+			children = (
+				AF10C0DE2D00000000000002 /* Countries.xcconfig */,
+				AF10C0DE2D00000000000003 /* Secrets.example.xcconfig */,
+			);
+			path = Config;
 			sourceTree = "<group>";
 		};
 		20F420792914CA7000FFFA0A /* Products */ = {
@@ -304,6 +320,7 @@
 			children = (
 				20F420D72915B62B00FFFA0A /* FavoriteListHelper.swift */,
 				AFFEC86E2D6A276B004824FD /* LocationManager.swift */,
+				AF10C0DE2D00000000000021 /* ServiceAlert.swift */,
 			);
 			path = Helper;
 			sourceTree = "<group>";
@@ -462,6 +479,7 @@
 				AF46B86C2D6B6C8C00798D7E /* CountriesManagerTests.swift */,
 				AF8943E42D6BA6D8005D0E80 /* CountryDetailManagerTests.swift */,
 				AF46B8702D6B6EE000798D7E /* HomeViewModelTests.swift */,
+				AF10C0DE2D00000000000011 /* DetailViewModelTests.swift */,
 				AF8943DF2D6B878F005D0E80 /* Extensions */,
 				AFFEC8832D6B5B13004824FD /* Mocks */,
 			);
@@ -588,6 +606,7 @@
 				20F420982914CC1F00FFFA0A /* HomeView.swift in Sources */,
 				20F420B42914F94B00FFFA0A /* CountryModel.swift in Sources */,
 				AFFEC86F2D6A276B004824FD /* LocationManager.swift in Sources */,
+				AF10C0DE2D00000000000020 /* ServiceAlert.swift in Sources */,
 				20AECB3F291903A0005E8FBB /* String+Extension.swift in Sources */,
 				AFFEC86D2D6A272C004824FD /* ProfileInfoRowView.swift in Sources */,
 				AF93AACE2D67935800AA3B6A /* BackButton.swift in Sources */,
@@ -636,6 +655,7 @@
 				AF8943E52D6BA6D8005D0E80 /* CountryDetailManagerTests.swift in Sources */,
 				AF8943E12D6B87B5005D0E80 /* XCTestCase+Extensions.swift in Sources */,
 				AF46B8712D6B6EE000798D7E /* HomeViewModelTests.swift in Sources */,
+				AF10C0DE2D00000000000010 /* DetailViewModelTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -780,6 +800,7 @@
 		};
 		20F420882914CA7300FFFA0A /* Debug */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = AF10C0DE2D00000000000002 /* Countries.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
@@ -802,6 +823,7 @@
 		};
 		20F420892914CA7300FFFA0A /* Release */ = {
 			isa = XCBuildConfiguration;
+			baseConfigurationReference = AF10C0DE2D00000000000002 /* Countries.xcconfig */;
 			buildSettings = {
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;

@@ -1,19 +1,18 @@
 //
-//  MockCountriesMAnager.swift
+//  MockCountriesManager.swift
 //  CountriesTests
 //
 //  Created by Cakir, Faik on 23.02.2025.
 //
-
 import XCTest
 @testable import Countries
 
 class MockCountriesManager: CountriesManagerProtocol {
-    
-    var mockCountries: [Country]?
-    var mockError: String?
-    
-    func getAllCountries(completionHandler: @escaping ([Country]?, String?) -> Void) {
-        completionHandler(mockCountries, mockError)
+    var result: Result<[Country], NetworkErrors> = .success([])
+    private(set) var callCount = 0
+
+    func getAllCountries(completionHandler: @escaping (Result<[Country], NetworkErrors>) -> Void) {
+        callCount += 1
+        completionHandler(result)
     }
 }

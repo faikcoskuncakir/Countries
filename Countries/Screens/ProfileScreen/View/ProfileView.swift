@@ -30,6 +30,11 @@ struct ProfileView: View {
         }
         .padding()
         .navigationTitle(viewModel.country.name)
+        .alert(LocalizedStringKey(viewModel.alert.titleKey), isPresented: $viewModel.showAlert) {
+            Button("OK", role: .cancel) { }
+        } message: {
+            Text(LocalizedStringKey(viewModel.alert.messageKey))
+        }
     }
 }
 

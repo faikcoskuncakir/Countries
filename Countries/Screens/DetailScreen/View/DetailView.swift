@@ -26,6 +26,11 @@ struct DetailView: View {
         .navigationBarBackButtonHidden(true)
         .navigationBarTitle(viewModel.countryDetail.name, displayMode: .inline)
         .navigationBarItems(leading: BackButton(), trailing: StarButton(viewModel: StarButtonViewModel(country: viewModel.country, favoriteListHelper: favoriteListHelper)))
+        .alert(LocalizedStringKey(viewModel.alert.titleKey), isPresented: $viewModel.showAlert) {
+            Button("OK", role: .cancel) { }
+        } message: {
+            Text(LocalizedStringKey(viewModel.alert.messageKey))
+        }
         .onAppear {
             viewModel.fetchCountryDetail()
         }

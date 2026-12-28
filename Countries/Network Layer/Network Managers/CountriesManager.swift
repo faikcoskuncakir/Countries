@@ -1,32 +1,30 @@
 //
-//  NotesManager.swift
+//  CountriesManager.swift
 //  Countries
 //
 //  Created by Cakir, Faik on 20.02.2025.
 //
-
 import Foundation
 
 protocol CountriesManagerProtocol {
-    func getAllCountries(completionHandler: @escaping ([Country]?, String?) -> Void)
+    func getAllCountries(completionHandler: @escaping (Result<[Country], NetworkErrors>) -> Void)
 }
 
-class CountriesManager: CountriesManagerProtocol {
-    func getAllCountries(completionHandler: @escaping ([Country]?, String?) -> Void) {
+final class CountriesManager: CountriesManagerProtocol {
+    private let networkService: NetworkServiceProtocol
+
+    init(networkService: NetworkServiceProtocol = NetworkService()) {
+        self.networkService = networkService
+    }
+
+    func getAllCountries(completionHandler: @escaping (Result<[Country], NetworkErrors>) -> Void) {
         let url = Endpoints.countries.urlString
-        
         let queryItems = [
             URLQueryItem(name: "limit", value: "10")
         ]
-        
-        NetworkService.shared.requestWithURLSession(url: url, method: .get, queryItems: queryItems) { (response: Result<CountriesModel, NetworkErrors>) in
+        networkService.request(url: url, method: .get, queryItems: queryItems) { (response: Result<CountriesModel, NetworkErrors>) in
             DispatchQueue.main.async {
-                switch response {
-                case .success(let countriesModel):
-                    completionHandler(countriesModel.data, nil)
-                case .failure(let error):
-                    completionHandler(nil, error.rawValue)
-                }
+                completionHandler(response.map(\.data))
             }
         }
     }

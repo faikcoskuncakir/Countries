@@ -15,4 +15,6 @@
 "For_More_Information"="For More Information";
 "Service_Error_Title"="Service Error";
 "Service_Error_Body"="Unable access to Server";
+"Missing_API_Key_Title"="Setup Required";
+"Missing_API_Key_Body"="No RapidAPI key is configured. See GETTING STARTED in the README.";
 "OK"="OK";

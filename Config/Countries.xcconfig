@@ -1,0 +1,13 @@
+//
+//  Countries.xcconfig
+//  Countries
+//
+//  Base configuration for the Countries app target.
+//
+
+// Default value, overridden by Secrets.xcconfig when present.
+RAPIDAPI_KEY =
+
+// Local, untracked overrides (see Secrets.example.xcconfig).
+// The "?" form keeps the build working when the file is missing.
+#include? "Secrets.xcconfig"

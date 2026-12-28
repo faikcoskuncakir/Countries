@@ -15,6 +15,8 @@ class ProfileViewModel: ObservableObject {
     private var cancellables = Set<AnyCancellable>()
     
     @Published var country: DataStruct = DataStruct()
+    @Published var showAlert: Bool = false
+    @Published private(set) var alert: ServiceAlert = .serviceError
     
     init(countryDetailManager: CountryDetailManagerProtocol = CountryDetailManager(), locationManager: LocationManager = LocationManager()) {
         self.countryDetailManager = countryDetailManager
@@ -29,10 +31,14 @@ class ProfileViewModel: ObservableObject {
     }
     
     private func fetchCountryDetails(for countryCode: String) {
-        self.countryDetailManager.getCountryDetail(countryCode: countryCode) { countryDetail, error in
+        countryDetailManager.getCountryDetail(countryCode: countryCode) { [weak self] result in
             DispatchQueue.main.async {
-                if let countryDetail = countryDetail {
-                    self.country = countryDetail.country
+                switch result {
+                case .success(let countryDetail):
+                    self?.country = countryDetail.country
+                case .failure(let error):
+                    self?.alert = ServiceAlert(error: error)
+                    self?.showAlert = true
                 }
             }
         }

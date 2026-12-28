@@ -4,52 +4,76 @@
 //
 //  Created by Cakir, Faik on 23.02.2025.
 //
-
 import XCTest
 @testable import Countries
 
 class CountriesManagerTests: XCTestCase {
-    
     var countriesManager: CountriesManager!
-    var mockSession: MockURLSession!
-    
+    var mockNetworkService: MockNetworkService!
+
     override func setUp() {
         super.setUp()
-        mockSession = MockURLSession()
-        countriesManager = CountriesManager()
+        mockNetworkService = MockNetworkService()
+        countriesManager = CountriesManager(networkService: mockNetworkService)
     }
-    
+
     override func tearDown() {
         countriesManager = nil
-        mockSession = nil
+        mockNetworkService = nil
         super.tearDown()
     }
-    
-    func testGetAllCountriesSuccess() {
-        guard let jsonData = loadJSONFromFile(name: "CountriesModel+MockResponse") else {
-            XCTFail("Failed to load JSON from file")
-            return
+
+    func testGetAllCountriesSuccess() throws {
+        mockNetworkService.result = .success(try requireJSONFromFile(name: "CountriesModel+MockResponse"))
+        let expectation = self.expectation(description: "Countries fetched")
+        var received: Result<[Country], NetworkErrors>?
+
+        countriesManager.getAllCountries { result in
+            received = result
+            expectation.fulfill()
         }
-        mockSession.data = jsonData
-        mockSession.error = nil
-        
-        countriesManager.getAllCountries { countries, error in
-            XCTAssertNotNil(countries)
-            XCTAssertEqual(countries?.count, 2)
-            XCTAssertEqual(countries?.first?.name, "United States")
-            XCTAssertEqual(countries?.last?.name, "Turkey")
-            XCTAssertNil(error)
-        }
+        waitForExpectations(timeout: 1, handler: nil)
+
+        let countries = try XCTUnwrap(received?.successValue)
+        XCTAssertEqual(countries.count, 2)
+        XCTAssertEqual(countries.first?.name, "United States")
+        XCTAssertEqual(countries.last?.name, "Turkey")
     }
-    
-    func testGetAllCountriesFailure() {
-        mockSession.data = nil
-        mockSession.error = NSError(domain: "NetworkError", code: 1, userInfo: nil)
-        
-        countriesManager.getAllCountries { countries, error in
-            XCTAssertNil(countries)
-            XCTAssertNotNil(error)
-            XCTAssertEqual(error, NetworkErrors.generalError.rawValue)
+
+    func testGetAllCountriesRequestsCountriesEndpointWithLimit() {
+        let expectation = self.expectation(description: "Request issued")
+
+        countriesManager.getAllCountries { _ in expectation.fulfill() }
+        waitForExpectations(timeout: 1, handler: nil)
+
+        XCTAssertEqual(mockNetworkService.capturedURL, Endpoints.countries.urlString)
+        XCTAssertEqual(mockNetworkService.capturedMethod, .get)
+        XCTAssertEqual(mockNetworkService.capturedQueryItems, [URLQueryItem(name: "limit", value: "10")])
+    }
+
+    func testGetAllCountriesFailurePropagatesTheServiceError() {
+        mockNetworkService.result = .failure(.server(statusCode: 429))
+        let expectation = self.expectation(description: "Failure delivered")
+        var received: Result<[Country], NetworkErrors>?
+
+        countriesManager.getAllCountries { result in
+            received = result
+            expectation.fulfill()
         }
+        waitForExpectations(timeout: 1, handler: nil)
+
+        XCTAssertEqual(received?.networkError, .server(statusCode: 429))
+    }
+
+    func testGetAllCountriesCallsBackOnTheMainThread() {
+        let expectation = self.expectation(description: "Completion on main thread")
+
+        DispatchQueue.global().async {
+            self.countriesManager.getAllCountries { _ in
+                XCTAssertTrue(Thread.isMainThread)
+                expectation.fulfill()
+            }
+        }
+        waitForExpectations(timeout: 1, handler: nil)
     }
 }
