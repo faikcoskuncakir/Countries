@@ -19,9 +19,11 @@ class HomeLineViewModel: ObservableObject {
         self.favoriteListHelper = favoriteListHelper
         self.isFavorite = favoriteListHelper.isFavorite(country: country)
 
+        // `@Published` publishes in `willSet`, so `favoriteListHelper.favoriteList` still holds
+        // the previous array while this runs. The emitted list is the new one, so read that.
         favoriteListHelper.$favoriteList
-            .sink { [weak self] _ in
-                self?.isFavorite = self?.favoriteListHelper.isFavorite(country: country) ?? false
+            .sink { [weak self] updatedList in
+                self?.isFavorite = updatedList.contains(country)
             }
             .store(in: &cancellables)
     }

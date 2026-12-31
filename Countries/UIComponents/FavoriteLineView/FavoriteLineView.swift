@@ -9,11 +9,12 @@ import SwiftUI
 
 struct FavoriteLineView: View {
     
-    @ObservedObject var viewModel: FavoriteLineViewModel
-    @EnvironmentObject var favoriteListHelper: FavoriteListHelper
+    // `@StateObject` so the row owns its view model: the object survives the re-renders the
+    // parent triggers, and its Combine subscription is set up once instead of on every pass.
+    @StateObject private var viewModel: FavoriteLineViewModel
     
     init(country: Country, favoriteListHelper: FavoriteListHelper) {
-        _viewModel = ObservedObject(wrappedValue: FavoriteLineViewModel(country: country, favoriteListHelper: favoriteListHelper))
+        _viewModel = StateObject(wrappedValue: FavoriteLineViewModel(country: country, favoriteListHelper: favoriteListHelper))
     }
 
     var body: some View {

@@ -23,6 +23,15 @@ extension Result where Failure == NetworkErrors {
 }
 
 extension XCTestCase {
+    /// A `FavoriteListHelper` starting from an empty list and backed by an in-memory
+    /// UserDefaults, so tests neither read from nor write to the simulator's real defaults.
+    func makeIsolatedFavoriteListHelper() -> FavoriteListHelper {
+        let helper = FavoriteListHelper()
+        helper.favoriteListStorage = FavoriteListStorage(userDefaults: MockUserDefaults())
+        helper.favoriteList = []
+        return helper
+    }
+
     func loadJSONFromFile(name: String) -> Data? {
         guard let path = Bundle(for: type(of: self)).path(forResource: name, ofType: "json") else {
             print("File not found")

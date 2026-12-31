@@ -16,18 +16,21 @@ class FavoriteListHelper: ObservableObject {
         self.favoriteList = self.favoriteListStorage.getFavoriteList()
     }
     
-    /// Adds the country to the favorite list and syncs it to UserDefaults
+    /// Adds the country to the favorite list and syncs it to UserDefaults.
+    /// Does nothing when the country is already a favorite, so the list holds each country once.
     /// - parameter country: will be added to the favorite list
     func addFavorite(country: Country) {
+        guard !isFavorite(country: country) else { return }
         favoriteList.append(country)
         favoriteListStorage.setFavoriteList(countryList: favoriteList)
     }
     
-    /// Removes the country to the favorite list and syncs it to UserDefaults
+    /// Removes the country from the favorite list and syncs it to UserDefaults.
+    /// Does nothing when the country is not a favorite.
     /// - parameter country: will be removed from the favorite list
-    func removeFavorite (country: Country) { // Function that deletes the given country from the favorite list and syncs it to UserDefaults
-        let wantedIndex = favoriteList.firstIndex(of: country)
-        favoriteList.remove(at: wantedIndex ?? 0)
+    func removeFavorite(country: Country) {
+        guard let index = favoriteList.firstIndex(of: country) else { return }
+        favoriteList.remove(at: index)
         favoriteListStorage.setFavoriteList(countryList: favoriteList)
     }
     
